@@ -6,6 +6,10 @@
  * explanations were added separately. The questions date from 2020, so some
  * service names are older; explanations give current names where they changed.
  *
+ * Questions 455-477 come from a second, 23-question sample PDF ("source" is
+ * P2-Qn). Typos in it were fixed, and the penetration testing question was
+ * rewritten for the current AWS policy.
+ *
  * Format (one object per question):
  *   id          unique number, numbered continuously
  *   domain      "Cloud Concepts" | "Security and Compliance" |
@@ -8422,5 +8426,425 @@ const QUESTIONS = [
     "explanation": "Amazon ECS is a managed container orchestration service. It removes the need to install, operate and scale your own cluster management infrastructure, which is what the question really means.\n\nWhy the others are wrong:\n• ECR is a container image registry.\n• Elastic Beanstalk is a PaaS for applications, not mainly cluster management.\n• EBS is block storage.",
     "service": "Amazon ECS",
     "source": "T2-Q213"
+  },
+  {
+    "id": 455,
+    "domain": "Cloud Technology and Services",
+    "type": "multiple",
+    "question": "When you create an S3 bucket, which rules must the bucket name follow?",
+    "options": [
+      "Bucket names must be unique across all of AWS.",
+      "Bucket names must be between 3 and 63 characters long.",
+      "Bucket names must contain at least one uppercase letter.",
+      "Bucket names can be formatted as IP addresses."
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explanation": "S3 bucket names share one global namespace, so a name must be unique across all AWS accounts and Regions (within a partition). Names must also be 3 to 63 characters long.\n\nWhy the others are wrong:\n• Uppercase letters are not required; in fact, current bucket names may only use lowercase letters, numbers, dots and hyphens.\n• A bucket name must not be formatted as an IP address (for example, 192.168.5.4).",
+    "service": "Amazon S3",
+    "source": "P2-Q1"
+  },
+  {
+    "id": 456,
+    "domain": "Cloud Technology and Services",
+    "type": "single",
+    "question": "Which S3 storage class has the lowest object availability rating?",
+    "options": [
+      "Standard",
+      "Reduced Redundancy",
+      "Infrequent Access",
+      "All of them have the same availability rating"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "S3 Standard-Infrequent Access is designed for 99.9% availability, lower than the other two options listed. It trades a little availability for a lower storage price.\n\nWhy the others are wrong:\n• S3 Standard is designed for 99.99% availability.\n• Reduced Redundancy (a legacy class AWS no longer recommends) was also designed for 99.99% availability.\n• The classes do not all share one availability rating. (S3 One Zone-IA, not listed, is lower still at 99.5%.)",
+    "service": "Amazon S3 storage classes",
+    "source": "P2-Q2"
+  },
+  {
+    "id": 457,
+    "domain": "Billing, Pricing, and Support",
+    "type": "multiple",
+    "question": "Which of the following affect how much you are charged for storing objects in S3?",
+    "options": [
+      "The storage class used for the objects stored.",
+      "Encrypting data (objects) stored in S3.",
+      "Creating and deleting S3 buckets.",
+      "The total size in gigabytes of all objects stored."
+    ],
+    "answer": [
+      0,
+      3
+    ],
+    "explanation": "S3 storage is billed per GB-month, and the price per GB depends on the storage class. So both the storage class and the total amount of data stored drive the storage charge.\n\nWhy the others are wrong:\n• S3 encrypts new objects by default at no extra storage cost. (Using SSE-KMS adds AWS KMS request charges, but that is not a storage charge.)\n• Creating and deleting buckets is free.",
+    "service": "Amazon S3 pricing",
+    "source": "P2-Q3"
+  },
+  {
+    "id": 458,
+    "domain": "Cloud Concepts",
+    "type": "single",
+    "question": "Kunal is managing an application running in an on-premises data center. Which challenge does he face that someone using the AWS Cloud does not?",
+    "options": [
+      "Kunal must research what size (compute capacity) servers he needs to run his application.",
+      "Kunal must know how to properly configure network-level security.",
+      "Kunal must predict future growth, and scaling can be costly and time consuming.",
+      "None of the above"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "On premises, capacity has to be bought ahead of demand, so you must guess future growth and scaling up means buying, shipping and installing hardware. On AWS, On-Demand Instances and Auto Scaling let you add capacity gradually as demand grows, without predicting it.\n\nWhy the others are wrong:\n• Choosing an instance size is still needed on AWS.\n• Network-level security (security groups, NACLs) is still the customer's job on AWS.\n• C is a real difference, so 'None of the above' is wrong.",
+    "service": "Benefits of the cloud",
+    "source": "P2-Q4"
+  },
+  {
+    "id": 459,
+    "domain": "Billing, Pricing, and Support",
+    "type": "multiple",
+    "question": "What is one benefit AND one drawback of buying a Reserved EC2 Instance?",
+    "options": [
+      "You can terminate the instance at any time without any further pricing commitment.",
+      "Reserved Instances can be purchased at a significant discount over On-Demand Instances.",
+      "You can potentially save a lot of money by placing a lower \"bid\" price.",
+      "You are locked in to either a one- or three-year pricing commitment."
+    ],
+    "answer": [
+      1,
+      3
+    ],
+    "explanation": "Reserved Instances need a one- or three-year term, so you commit to paying for that capacity for the whole period (the drawback). In exchange you get a large discount, up to about 72%, compared with On-Demand (the benefit).\n\nWhy the others are wrong:\n• Terminating without further commitment describes On-Demand; with an RI you keep paying for the term.\n• Bidding a lower price describes the old Spot Instance model, not Reserved Instances.",
+    "service": "EC2 Reserved Instances",
+    "source": "P2-Q5"
+  },
+  {
+    "id": 460,
+    "domain": "Cloud Technology and Services",
+    "type": "single",
+    "question": "What are the availability and durability ratings of the S3 Standard storage class?",
+    "options": [
+      "99.999999999% durability and 99.99% availability",
+      "99.999999999% availability and 99.90% durability",
+      "99.999999999% availability and 99.99% durability",
+      "99.999999999% durability and 99.00% availability"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "S3 Standard is designed for 99.999999999% durability (\"11 nines\") and 99.99% availability.\n\nWhy the others are wrong:\n• Durability, not availability, is the 11 nines figure, and durability is not 99.90%.\n• Availability is not 11 nines and durability is not 99.99%.\n• Availability for S3 Standard is 99.99%, not 99.00%.",
+    "service": "Amazon S3",
+    "source": "P2-Q6"
+  },
+  {
+    "id": 461,
+    "domain": "Cloud Technology and Services",
+    "type": "single",
+    "question": "If you want to easily share a file with a friend, family member or coworker, which AWS solution should you use?",
+    "options": [
+      "Mail them a flash drive with the file on it.",
+      "Create an EC2 instance and provide login credentials so others can access the file.",
+      "Upload the object to S3 and share it through the object's URL.",
+      "None of the above"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "S3 is built for storing and serving objects, and each object has a URL you can share. In practice, a presigned URL is the safer way to share a private object for a limited time, rather than making the object public.\n\nWhy the others are wrong:\n• Mailing a flash drive is not an AWS solution.\n• Running an EC2 instance and sharing credentials is costly, complex and insecure for sharing one file.\n• C is a valid solution.",
+    "service": "Amazon S3",
+    "source": "P2-Q7"
+  },
+  {
+    "id": 462,
+    "domain": "Security and Compliance",
+    "type": "single",
+    "question": "Thomas manages the access rights and credentials for all employees who have access to his company's AWS account. He was told some accounts may have been compromised, and he now needs to change the password policy and generate new passwords for all users. Which AWS service does he need to use?",
+    "options": [
+      "Policy and Access Management",
+      "Elastic Compute Cloud",
+      "Access Management",
+      "None of the above"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "AWS Identity and Access Management (IAM) is where the account password policy and IAM user credentials are managed. IAM is not listed, so the answer is 'None of the above'.\n\nWhy the others are wrong:\n• 'Policy and Access Management' is not an AWS service.\n• Amazon EC2 provides virtual servers, not user credential management.\n• 'Access Management' alone is not an AWS service name.",
+    "service": "AWS IAM",
+    "source": "P2-Q8"
+  },
+  {
+    "id": 463,
+    "domain": "Cloud Technology and Services",
+    "type": "single",
+    "question": "If you have a set of frequently accessed files that are used daily, which S3 storage class should you store them in?",
+    "options": [
+      "Infrequent Access",
+      "Reduced Redundancy",
+      "Standard",
+      "Fast Access"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "S3 Standard is the general-purpose class for frequently accessed data, with low latency and no retrieval fees.\n\nWhy the others are wrong:\n• Infrequent Access charges a retrieval fee per GB, so it costs more for data read every day.\n• Reduced Redundancy is a legacy class AWS no longer recommends.\n• 'Fast Access' is not an S3 storage class.",
+    "service": "Amazon S3 storage classes",
+    "source": "P2-Q9"
+  },
+  {
+    "id": 464,
+    "domain": "Security and Compliance",
+    "type": "multiple",
+    "question": "What are benefits of AWS Organizations?",
+    "options": [
+      "Analyze cost across multiple AWS accounts.",
+      "Automate AWS account creation and management.",
+      "Centrally manage access policies across multiple AWS accounts.",
+      "None of the above"
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "explanation": "AWS Organizations lets you create and manage accounts programmatically, centrally apply policies such as service control policies (SCPs) across accounts, control access to AWS services, and use consolidated billing.\n\nWhy the others are wrong:\n• Analyzing cost is done with AWS Cost Explorer, not Organizations itself (Organizations gives one combined bill that Cost Explorer can then analyze).\n• B and C are real benefits, so 'None of the above' is wrong.",
+    "service": "AWS Organizations",
+    "source": "P2-Q10"
+  },
+  {
+    "id": 465,
+    "domain": "Cloud Technology and Services",
+    "type": "single",
+    "question": "Which AWS service lets you have your own private network in the AWS Cloud?",
+    "options": [
+      "Virtual Private Network (VPN)",
+      "Virtual Private Cloud (VPC)",
+      "Virtual Cloud Network (VCN)",
+      "None of the above"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Amazon Virtual Private Cloud (VPC) is a logically isolated section of AWS that acts as your own private network. You control its IP ranges, subnets, route tables, gateways and security settings.\n\nWhy the others are wrong:\n• A VPN (AWS Site-to-Site or Client VPN) is an encrypted connection into a network, not the private network itself.\n• VCN is the name of Oracle Cloud's networking service, not an AWS service.\n• VPC is the correct answer.",
+    "service": "Amazon VPC",
+    "source": "P2-Q10b"
+  },
+  {
+    "id": 466,
+    "domain": "Billing, Pricing, and Support",
+    "type": "single",
+    "question": "Which AWS tool helps you estimate the cost of using AWS versus an on-premises data center?",
+    "options": [
+      "Cost Explorer",
+      "Consolidated Billing",
+      "TCO Calculator",
+      "None of the above"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "The TCO (Total Cost of Ownership) Calculator compared the cost of running on premises with running on AWS. Note: AWS has since retired the TCO Calculator; today you would use the AWS Pricing Calculator or Migration Evaluator for this comparison.\n\nWhy the others are wrong:\n• Cost Explorer analyzes spending you have already incurred on AWS.\n• Consolidated billing combines the bills of several accounts; it does not compare with on premises.\n• C is the correct answer.",
+    "service": "TCO Calculator",
+    "source": "P2-Q15"
+  },
+  {
+    "id": 467,
+    "domain": "Cloud Concepts",
+    "type": "single",
+    "question": "What best describes an AWS Region?",
+    "options": [
+      "A specific location where an AWS data center is located.",
+      "An isolated collection of AWS Availability Zones, of which there are many placed all around the world.",
+      "The physical networking connections between Availability Zones.",
+      "A collection of DNS servers."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "An AWS Region is a separate geographic area made up of multiple isolated Availability Zones (at least three in current Regions). There are many Regions around the world.\n\nWhy the others are wrong:\n• A single data center location is closer to an Availability Zone component, not a Region.\n• The links between AZs are networking, not the Region itself.\n• DNS servers relate to Route 53, not to what a Region is.",
+    "service": "AWS Global Infrastructure",
+    "source": "P2-Q20"
+  },
+  {
+    "id": 468,
+    "domain": "Cloud Concepts",
+    "type": "single",
+    "question": "What best describes the concept of high availability?",
+    "options": [
+      "The ability for a system to grow and shrink based on demand.",
+      "The ability for a system to withstand a certain amount of failure and still remain functional.",
+      "The ability for a system to grow in size, capacity, and/or scope.",
+      "The ability for a system to be accessible when you attempt to access it."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "High availability means a system is accessible when you try to use it, for a very large share of the time, with little downtime.\n\nWhy the others are wrong:\n• Growing and shrinking with demand is elasticity.\n• Withstanding failure and continuing to work is fault tolerance (which supports high availability but is a separate concept).\n• Growing in size or capacity is scalability.",
+    "service": "High availability",
+    "source": "P2-Q25"
+  },
+  {
+    "id": 469,
+    "domain": "Cloud Concepts",
+    "type": "single",
+    "question": "What best describes the concept of scalability?",
+    "options": [
+      "The ability for a system to withstand a certain amount of failure and still remain functional.",
+      "The ability for a system to grow in size, capacity, and/or scope.",
+      "The ability for a system to grow and shrink based on demand.",
+      "The ability for a system to be accessible when you attempt to access it."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Scalability is a system's ability to grow, easily and cost-effectively, to handle more load. For a web application, that means adding server capacity when demand requires it.\n\nWhy the others are wrong:\n• Withstanding failure is fault tolerance.\n• Growing and shrinking automatically with demand is elasticity.\n• Being accessible when needed is high availability.",
+    "service": "Scalability",
+    "source": "P2-Q30"
+  },
+  {
+    "id": 470,
+    "domain": "Cloud Technology and Services",
+    "type": "single",
+    "question": "Mike runs a web application on three EC2 instances. In testing, all traffic is routed to only one of the servers. Which AWS feature should he add so traffic is evenly distributed across all three servers?",
+    "options": [
+      "Elastic Load Balancing",
+      "Auto Scaling",
+      "Route 53",
+      "CloudFront"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Elastic Load Balancing spreads incoming traffic across all healthy targets registered with it, such as the three EC2 instances.\n\nWhy the others are wrong:\n• Auto Scaling adds or removes instances; it does not distribute traffic.\n• Route 53 is DNS; it can route between endpoints but is not the tool for spreading requests across instances behind one application.\n• CloudFront is a CDN that caches content at edge locations.",
+    "service": "Elastic Load Balancing",
+    "source": "P2-Q35"
+  },
+  {
+    "id": 471,
+    "domain": "Cloud Technology and Services",
+    "type": "single",
+    "question": "Amit runs a web application with a capacity of 5,000 users. Every few days traffic reaches 5,000 users and extra users are denied access. What can Amit do to automatically add and remove server capacity based on traffic?",
+    "options": [
+      "Enable Elastic Load Balancing on his application.",
+      "Nothing; this process cannot be automated.",
+      "Enable Auto Scaling on his application.",
+      "Write a custom script to automate the process."
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Amazon EC2 Auto Scaling uses metric-based rules (for example CPU use or request count) to add instances when demand rises and remove them when it falls, automatically.\n\nWhy the others are wrong:\n• A load balancer spreads traffic but does not add capacity.\n• Scaling can be automated with Auto Scaling.\n• A custom script is possible but is not the efficient, managed option.",
+    "service": "Amazon EC2 Auto Scaling",
+    "source": "P2-Q39"
+  },
+  {
+    "id": 472,
+    "domain": "Security and Compliance",
+    "type": "single",
+    "question": "John, a member of your company's development team, needs access to the company's AWS account. Which AWS service is used to manage such access?",
+    "options": [
+      "S3",
+      "Route 53",
+      "IAM",
+      "EC2"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "AWS Identity and Access Management (IAM) is where users, credentials and permissions to AWS services are managed.\n\nWhy the others are wrong:\n• S3 is object storage.\n• Route 53 is DNS.\n• EC2 provides virtual servers.",
+    "service": "AWS IAM",
+    "source": "P2-Q43"
+  },
+  {
+    "id": 473,
+    "domain": "Cloud Technology and Services",
+    "type": "single",
+    "question": "An edge location is a specialized AWS site that works in conjunction with which AWS service?",
+    "options": [
+      "Route 53",
+      "CloudWatch",
+      "Lambda",
+      "CloudFront"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Amazon CloudFront is a content delivery network built on edge locations, where content is cached close to users.\n\nWhy the others are wrong:\n• Route 53 also runs at edge locations, but the classic answer for 'edge locations cache content' is CloudFront.\n• CloudWatch is monitoring and does not depend on edge locations.\n• Lambda runs in Regions (Lambda@Edge runs through CloudFront).",
+    "service": "Amazon CloudFront",
+    "source": "P2-Q48"
+  },
+  {
+    "id": 474,
+    "domain": "Security and Compliance",
+    "type": "single",
+    "question": "Kunal is signed in to his company's AWS account. He tries to access EC2 but gets an error. What is the most likely reason?",
+    "options": [
+      "There is no IAM policy attached to his IAM user.",
+      "He is not part of an IAM group.",
+      "He does not have multi-factor authentication (MFA) enabled.",
+      "There is no IAM policy attached to his IAM role."
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "A new IAM user has no permissions at all. To use EC2, the user needs a policy that grants access, attached to the user directly or through a group.\n\nWhy the others are wrong:\n• Being in a group grants nothing unless the group has a policy attached.\n• MFA adds sign-in security; not having it does not by itself block EC2 access.\n• He is signed in as an IAM user, not working through a role.",
+    "service": "AWS IAM",
+    "source": "P2-Q53"
+  },
+  {
+    "id": 475,
+    "domain": "Cloud Technology and Services",
+    "type": "single",
+    "question": "Donna needs to provision a Linux server to run a web application. Which AWS service should she use to create the server?",
+    "options": [
+      "VPC",
+      "Lambda",
+      "IAM",
+      "EC2"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Amazon Elastic Compute Cloud (EC2) provides virtual servers. You can use it to launch Linux and Windows servers.\n\nWhy the others are wrong:\n• VPC is the network the server runs in, not the server.\n• Lambda runs functions without servers you manage.\n• IAM manages users and permissions.",
+    "service": "Amazon EC2",
+    "source": "P2-Q54"
+  },
+  {
+    "id": 476,
+    "domain": "Cloud Technology and Services",
+    "type": "multiple",
+    "question": "Which SQL database engines are available in Amazon RDS?",
+    "options": [
+      "MariaDB",
+      "PostgreSQL",
+      "MongoDB",
+      "MySQL"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "Amazon RDS supports Amazon Aurora (MySQL- and PostgreSQL-compatible), MySQL, MariaDB, PostgreSQL, Oracle, Microsoft SQL Server and IBM Db2.\n\nWhy the others are wrong:\n• MongoDB is a NoSQL document database and is not an RDS engine. The AWS MongoDB-compatible service is Amazon DocumentDB.",
+    "service": "Amazon RDS",
+    "source": "P2-Q59"
+  },
+  {
+    "id": 477,
+    "domain": "Security and Compliance",
+    "type": "single",
+    "question": "Under the current AWS policy, what must you do before running a penetration test against your own Amazon EC2 instances?",
+    "options": [
+      "Penetration testing is not allowed on AWS.",
+      "Contact AWS and wait for approval first.",
+      "No prior approval is needed for permitted services, as long as you follow the AWS penetration testing policy.",
+      "None of the above"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Since 2019, customers can run penetration tests against a list of permitted services, including Amazon EC2, without asking AWS first, as long as they follow the AWS policy (for example, no DoS testing). The original version of this question gave 'Contact AWS first' as the answer, which was the old policy.\n\nWhy the others are wrong:\n• Penetration testing is allowed within the policy.\n• Asking AWS for approval was the old rule and is no longer required for permitted services.\n• C is correct.",
+    "service": "AWS penetration testing policy",
+    "source": "P2-Q64"
   }
 ];
